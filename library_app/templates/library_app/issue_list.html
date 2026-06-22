@@ -1,0 +1,59 @@
+{% extends 'library_app/base.html' %}
+
+{% block title %}Выдачи книг{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Выдачи книг</h1>
+    <a href="{% url 'issue_create' %}" class="btn btn-warning">Оформить выдачу</a>
+</div>
+
+{% if issues %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-warning">
+            <tr>
+                <th>Код</th>
+                <th>Читатель</th>
+                <th>Экземпляр</th>
+                <th>Дата выдачи</th>
+                <th>Дата возврата</th>
+                <th>Сотрудник</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in issues %}
+            <tr>
+                <td>{{ issue.code }}</td>
+                <td>{{ issue.readercode.fullname }}</td>
+                <td>{{ issue.copycode.inventorynumber }}</td>
+                <td>{{ issue.issuedate }}</td>
+                <td>
+                    {% if issue.returndate %}
+                        <span class="badge bg-soft-success">{{ issue.returndate }}</span>
+                    {% else %}
+                        <span class="badge bg-soft-warning text-danger">Не возвращена</span>
+                    {% endif %}
+                </td>
+                <td>{{ issue.employeecode.lastname }} {{ issue.employeecode.firstname }}</td>
+                <td>
+                    {% if not issue.returndate %}
+                        <a href="{% url 'issue_return' issue.code %}" class="btn btn-sm btn-success">Вернуть</a>
+                    {% else %}
+                        <span class="badge bg-secondary">Возвращена</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <p>Выдачи книг отсутствуют. <a href="{% url 'issue_create' %}">Оформите первую выдачу</a></p>
+</div>
+{% endif %}
+
+<a href="{% url 'index' %}" class="btn btn-secondary mt-3">На главную</a>
+{% endblock %}

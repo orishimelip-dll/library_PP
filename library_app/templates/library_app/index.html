@@ -1,0 +1,85 @@
+{% extends 'library_app/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mb-5">
+        <hr class="my-4">
+        <h1 class="display-4">Добро пожаловать!</h1>
+        <p class="lead">Система управления библиотечным фондом и читателями</p>
+        <hr class="my-4">
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card card-stats text-center shadow-sm">
+            <div class="card-body">
+                <h1 class="display-4">{{ books_count }}</h1>
+                <h5 class="card-title">Книг в фонде</h5>
+                <br>
+                <a href="{% url 'book_list' %}" class="btn btn-outline-dark mt-3">Просмотр</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card card-stats text-center shadow-sm">
+            <div class="card-body">
+                <h1 class="display-4">{{ readers_count }}</h1>
+                <h5 class="card-title">Зарегистрированных читателей</h5>
+                <a href="{% url 'reader_list' %}" class="btn btn-outline-dark mt-3">Просмотр</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card card-stats text-center shadow-sm">
+            <div class="card-body">
+                <h1 class="display-4">{{ issues_count }}</h1>
+                <h5 class="card-title">Выдач книг</h5>
+                <br>
+                <a href="{% url 'issue_list' %}" class="btn btn-outline-dark mt-3">Просмотр</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card card-stats text-center shadow-sm">
+            <div class="card-body">
+                <h1 class="display-4">{{ copies_count }}</h1>
+                <h5 class="card-title">Экземпляров книг</h5>
+                <br>
+                <a href="{% url 'issue_list' %}" class="btn btn-outline-dark mt-3" >Выдача</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Быстрое добавление книги</h5>
+            </div>
+            <div class="card-body">
+                <p>Добавьте новую книгу в библиотечный фонд</p>
+                <a href="{% url 'book_create' %}" class="btn btn-outline-dark">Добавить книгу</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Регистрация читателя</h5>
+            </div>
+            <div class="card-body">
+                <p>Зарегистрируйте нового читателя библиотеки</p>
+                <a href="{% url 'reader_create' %}" class="btn btn-outline-dark">Добавить читателя</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

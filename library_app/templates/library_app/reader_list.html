@@ -1,0 +1,48 @@
+{% extends 'library_app/base.html' %}
+
+{% block title %}Список читателей{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Список читателей</h1>
+    <a href="{% url 'reader_create' %}" class="btn btn-success">Добавить читателя</a>
+</div>
+
+{% if readers %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-success">
+            <tr>
+                <th>Код</th>
+                <th>Номер билета</th>
+                <th>ФИО</th>
+                <th>Дата рождения</th>
+                <th>Телефон</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reader in readers %}
+            <tr>
+                <td>{{ reader.code }}</td>
+                <td>{{ reader.ticketnumber }}</td>
+                <td>{{ reader.fullname }}</td>
+                <td>{{ reader.birthdate|default:"—" }}</td>
+                <td>{{ reader.phone|default:"—" }}</td>
+                <td>
+                    <a href="{% url 'reader_edit' reader.code %}" class="btn btn-sm btn-outline-success">Редактировать</a>
+                    <a href="{% url 'reader_delete' reader.code %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <p>Пока нет зарегистрированных читателей. <a href="{% url 'reader_create' %}">Добавьте первого читателя</a></p>
+</div>
+{% endif %}
+
+<a href="{% url 'index' %}" class="btn btn-secondary mt-3">На главную</a>
+{% endblock %}
